@@ -3,6 +3,7 @@ import cors from "cors";
 import { config } from "dotenv";
 import path from "path";
 import instrumentsRouter from "./routes/instruments.js";
+import { connectDB } from "./dbConnect.js";
 
 config()
 
@@ -13,6 +14,8 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(import.meta.dirname, "../public")));
 app.use("/api/instruments", instrumentsRouter);
+
+await connectDB();
 
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
