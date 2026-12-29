@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { getInstruments, getInstrument, getState } from './api/api.js';
+import { getInstruments, getInstrument, getState, saveState } from './api/api.js';
 import Grid from './components/Grid.jsx';
+import Controls from './components/Controls.jsx';
 import { usePlayer } from './hook/usePlayer.js';
 import { buildRows } from './utils/buildRows.js';
 import { DEFAULT_SETTINGS, PANEL_BUTTON_STYLE } from './consts/constApp.js';
@@ -41,13 +42,22 @@ function App() {
     }
     loadData();
   }, []);
-  
+  async function handleSave() {
+    try {
+      await saveState(settings);
+      setMessage('נשמר ✓');
+    } catch (error) {
+      console.error(error);
+      setMessage('השמירה נכשלה');
+    }
+  }
   if (isLoading) {
     return <p className="min-h-screen bg-[#15171c] p-6 text-center text-[#eee]">{message || 'טוען...'}</p>;
   }
   return (
     <main className="min-h-screen bg-[#15171c] p-6 text-[#eee]">
       <h1 className="mb-5 text-3xl font-bold">🎵 Music Sampler</h1>
+      <Controls player={player} settings={settings} onChange={updateSettings} />
       <Grid
         rows={rows}
         columns={settings.columns}
@@ -56,6 +66,7 @@ function App() {
         onToggleCell={toggleCell}
       />
       <div className="mb-4 flex flex-wrap items-center gap-4">
+        <button className={PANEL_BUTTON_STYLE} onClick={handleSave}>💾 שמירה</button>
         <button className={PANEL_BUTTON_STYLE} onClick={() => updateSettings({ activeCells: [] })}>🗑 ניקוי הגריד</button>
         <span role="status">{message}</span>
       </div>
