@@ -5,6 +5,7 @@ import Controls from './components/Controls.jsx';
 import { usePlayer } from './hook/usePlayer.js';
 import { buildRows } from './utils/buildRows.js';
 import { DEFAULT_SETTINGS, PANEL_BUTTON_STYLE } from './consts/constApp.js';
+import InstrumentPicker from './components/InstrumentPicker.jsx';
 
 function App() {
   const [instruments, setInstruments] = useState([]);
@@ -23,6 +24,9 @@ function App() {
   }
   function toggleCell(cellId) {
     updateSettings({ activeCells: toggleInList(settings.activeCells, cellId) });
+  }
+  function toggleInstrument(instrumentId) {
+    updateSettings({ instrumentIds: toggleInList(settings.instrumentIds, instrumentId) });
   }
 
   useEffect(() => {
@@ -58,6 +62,11 @@ function App() {
     <main className="min-h-screen bg-[#15171c] p-6 text-[#eee]">
       <h1 className="mb-5 text-3xl font-bold">🎵 Music Sampler</h1>
       <Controls player={player} settings={settings} onChange={updateSettings} />
+      <InstrumentPicker
+        instruments={instruments}
+        selectedIds={settings.instrumentIds}
+        onToggle={toggleInstrument}
+      />
       <Grid
         rows={rows}
         columns={settings.columns}
