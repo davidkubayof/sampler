@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getInstruments, getInstrument, getState } from './api/api.js';
 import Grid from './components/Grid.jsx';
+import { usePlayer } from './hook/usePlayer.js';
 import { buildRows } from './utils/buildRows.js';
 import { DEFAULT_SETTINGS, PANEL_BUTTON_STYLE } from './consts/constApp.js';
 
@@ -10,6 +11,7 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [message, setMessage] = useState('');
   const rows = buildRows(instruments, settings.instrumentIds);
+  const player = usePlayer({ ...settings, rows });
 
   function updateSettings(changes) {
     setSettings((previous) => ({ ...previous, ...changes }));
@@ -50,7 +52,7 @@ function App() {
         rows={rows}
         columns={settings.columns}
         activeCells={settings.activeCells}
-        // currentColumn={currentColumn number}
+        currentColumn={player.currentColumn}
         onToggleCell={toggleCell}
       />
       <div className="mb-4 flex flex-wrap items-center gap-4">
